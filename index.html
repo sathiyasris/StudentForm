@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form</title>
+    <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css">  
+</head>
+<body style="background: #f2f2f2;">
+
+<div class="bg-primary text-light p-3 d-flex justify-content-center mt-3" style="width: 100%;">
+    <h2>STUDENT FORM</h1>
+</div>
+<div class="container mt-5">
+   <div class="card d-flex justify-content-center" style="background:#ffffff;box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);border-radius: 10px;">
+      <!--setting position and size of the dialog box model-dialog-->
+      <div class="card-header">
+        <h5 style="text-align: center;"> ADD STUDENT INFORMATION</h5>
+      </div>
+      <div class="card-body">
+        <form id="form1" onsubmit="savedata(event)" class="p-4">
+            <div>
+              <label for="in1" class="form-label">NAME</label>
+              <input type="text" id="in1" placeholder="Enter Name" class="form-control" required>
+            </div>  
+            <div class="mt-3">
+              <label for="in2"  class="form-label">AGE</label>
+              <input type="number" id="in2" placeholder="Enter Age" class="form-control" required>
+            </div>
+            <div class="mt-3">
+                <label for="gender" class="form-label">GENDER</label>
+                <select id=gender class="form-control">
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+            <div class="mt-3">
+               <label for="in5" class="form-label">COURSE</label>
+               <input type="text" id="in5" placeholder="Enter Course" required class="form-control">
+            </div>
+            <div class="mt-3">
+                <label for="in6" class="form-label">E-MAIL</label>
+                <input type="email" id="in6" placeholder="Enter Email" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-success mt-3">SAVE</button>
+        </form>
+     </div>
+  </div>
+</div>
+
+<div class="container justify-content-center mt-5 table-responsive" id="datacontainer">
+    <table id="dataitem" style="width: 100%;">
+        <thead class="bg-primary text-light">
+            <tr style="text-align: center;">
+                <th class="p-2">NAME</th>
+                <th class="p-2">AGE</th>
+                <th class="p-2">COURSE</th>
+                <th class="p-2">GENDER</th>
+                <th class="p-2">EMAIL</th>
+                <th class="p-2">ACTION</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+
+<script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    var tabledata = document.getElementById("dataitem").getElementsByTagName('tbody')[0];
+
+    function savedata(event) {
+        event.preventDefault();
+        
+        var name = document.getElementById("in1").value;
+        var age = document.getElementById("in2").value;
+        var course = document.getElementById("in5").value;
+        var genderval = document.getElementById("gender");
+        var genderselect = genderval.value;
+        var email = document.getElementById("in6").value;
+
+        var row = tabledata.insertRow();
+        row.innerHTML = `
+            <td class="text-center p-2">${name}</td>
+            <td class="text-center p-2">${age}</td>
+            <td class="text-center p-2">${course}</td>
+            <td class="text-center p-2">${genderselect}</td>
+            <td class="text-center p-2">${email}</td>
+            <td class="text-center p-2"><button onclick="deleteRow(this)" class="btn btn-danger">DELETE</button></td>
+        `;
+
+        document.getElementById("form1").reset();
+    }
+
+    function deleteRow(button) {
+        var row = button.parentElement.parentElement;
+        row.remove();
+    }
+
+</script>
+
+</body>
+</html>
